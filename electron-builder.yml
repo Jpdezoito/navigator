@@ -1,0 +1,57 @@
+appId: com.meunavegador.app
+productName: Meu Navegador
+artifactName: ${productName}-${version}-${arch}.${ext}
+asar: true
+compression: normal
+
+directories:
+  output: dist
+  buildResources: build-assets
+
+files:
+  - src/**/*
+  - package.json
+  - '!**/*.log'
+  - '!**/.DS_Store'
+  - '!**/node_modules/.cache/**'
+  - '!**/{test,tests,__tests__,example,examples}/**'
+  - '!**/*.map'
+
+extraResources:
+  - from: build-assets/icon.png
+    to: assets/icon.png
+
+extraMetadata:
+  main: src/main/main.js
+
+win:
+  executableName: Meu Navegador
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build-assets/icon.ico
+  publisherName: José Paulo Siqueira
+  verifyUpdateCodeSignature: false
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  perMachine: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Meu Navegador
+  uninstallDisplayName: Meu Navegador
+  displayLanguageSelector: false
+  installerIcon: build-assets/icon.ico
+  uninstallerIcon: build-assets/icon.ico
+  installerHeaderIcon: build-assets/icon.ico
+  include: installer.nsh
+  artifactName: ${productName}-Setup-${version}-${arch}.${ext}
+
+portable:
+  artifactName: ${productName}-Portable-${version}-${arch}.${ext}

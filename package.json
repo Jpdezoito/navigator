@@ -1,0 +1,22 @@
+{
+  "name": "meunavegador",
+  "version": "1.0.0",
+  "description": "Navegador moderno e seguro com proteção integrada",
+  "author": "José Paulo Siqueira",
+  "license": "UNLICENSED",
+  "main": "src/main/main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir --config electron-builder.yml",
+    "build": "electron-builder --dir --config electron-builder.yml",
+    "dist": "electron-builder --win nsis portable --config electron-builder.yml",
+    "dist:nsis": "electron-builder --win nsis --config electron-builder.yml",
+    "dist:portable": "electron-builder --win portable --config electron-builder.yml"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
